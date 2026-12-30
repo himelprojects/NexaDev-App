@@ -1,0 +1,6 @@
+{
+  "name": "NexaDev",
+  "description": "Local-first AI development workspace for iPhone and iOS Safari with IndexedDB project storage, CodeMirror 6 editor, ZIP import/export, offline PWA support, and modular future integrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
