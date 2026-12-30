@@ -7,7 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
-    base: '/NexaDev/',
+    base: '/NexaDev-App/',
     plugins: [
       react(),
       tailwindcss(),
@@ -15,7 +15,7 @@ export default defineConfig(() => {
         registerType: 'autoUpdate',
         includeManifestIcons: false,
         manifest: {
-          id: '/NexaDev/',
+          id: '/NexaDev-App/',
           name: 'NexaDev',
           short_name: 'NexaDev',
           description: 'Local-first AI development workspace for iPhone and iOS Safari with IndexedDB storage and CodeMirror 6.',
@@ -23,23 +23,23 @@ export default defineConfig(() => {
           background_color: '#090B0E',
           display: 'standalone',
           orientation: 'portrait',
-          start_url: '/NexaDev/',
-          scope: '/NexaDev/',
+          start_url: '/NexaDev-App/',
+          scope: '/NexaDev-App/',
           icons: [
             {
-              src: '/NexaDev/pwa-192x192.png',
+              src: '/NexaDev-App/pwa-192x192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/NexaDev/pwa-512x512.png',
+              src: '/NexaDev-App/pwa-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/NexaDev/pwa-maskable-512x512.png',
+              src: '/NexaDev-App/pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',
@@ -49,8 +49,8 @@ export default defineConfig(() => {
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
-          navigateFallback: '/NexaDev/index.html',
-          navigateFallbackAllowlist: [/^\/NexaDev(\/|$)/],
+          navigateFallback: '/NexaDev-App/index.html',
+          navigateFallbackAllowlist: [/^\/NexaDev-App(\/|$)/],
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

@@ -1,7 +1,7 @@
 # NexaDev — GitHub Pages Deployment Guide
 
-Target repository: **https://github.com/himelprojects/NexaDev**  
-Expected live URL: **https://himelprojects.github.io/NexaDev/**  
+Target repository: **https://github.com/himelprojects/NexaDev-App**  
+Expected live URL: **https://himelprojects.github.io/NexaDev-App/**  
 Default branch: **`main`**  
 Hosting: **GitHub Pages** (free, HTTPS included)  
 Package manager / lockfile: **Bun (`bun.lock`)**
@@ -14,7 +14,7 @@ Package manager / lockfile: **Bun (`bun.lock`)**
 
 Do this right after uploading your files (or before your first workflow run):
 
-1. Open **https://github.com/himelprojects/NexaDev** in Safari on your iPhone.
+1. Open **https://github.com/himelprojects/NexaDev-App** in Safari on your iPhone.
 2. Tap **Settings** (if hidden, tap the **…** menu in the repo tab bar).
 3. Scroll to **Code and automation → Pages**.
 4. Under **Build and deployment → Source**, choose **GitHub Actions**.
@@ -29,7 +29,7 @@ Do this right after uploading your files (or before your first workflow run):
 ### Option A — Easiest on iPhone (GitHub Web + Create Workflow File)
 
 1. Export/download your NexaDev project files (exclude `node_modules/`, `dist/`, `dev-dist/`, and any `.env` files).
-2. Open **https://github.com/himelprojects/NexaDev** in Safari.
+2. Open **https://github.com/himelprojects/NexaDev-App** in Safari.
 3. Tap **Add file → Upload files** and upload the project files and folders (`src/`, `public/`, `index.html`, `package.json`, `bun.lock`, `tsconfig.json`, `vite.config.ts`, `.env.example`, `README.md`, `DEPLOYMENT_GUIDE.md`, `IPHONE_TESTING_GUIDE.md`).
 4. Commit directly to **`main`**.
 5. **Verify `.github/workflows/deploy.yml` exists.** If Safari skipped `.github/`, add it directly on GitHub:
@@ -43,15 +43,15 @@ Do this right after uploading your files (or before your first workflow run):
 ### Option B — Full Git Sync on iPhone (Recommended Long-Term)
 
 Using a native iOS Git app (such as **Working Copy**):
-1. Clone `https://github.com/himelprojects/NexaDev.git` (`main` branch).
+1. Clone `https://github.com/himelprojects/NexaDev-App.git` (`main` branch).
 2. Copy the NexaDev project files into the repository folder (excluding `node_modules/`, `dist/`, `dev-dist/`, and any `.env` files — hidden files like `.github/`, `.gitignore`, and `public/.nojekyll` will copy properly).
 3. Stage, commit, and push to `main`.
 
 ### Option C — Computer Terminal
 
 ```bash
-git clone https://github.com/himelprojects/NexaDev.git
-cd NexaDev
+git clone https://github.com/himelprojects/NexaDev-App.git
+cd NexaDev-App
 # Copy all NexaDev files into this folder (do NOT copy node_modules, dist, dev-dist, or .env)
 git add .
 git commit -m "Prepare NexaDev for GitHub Pages deployment"
@@ -65,25 +65,25 @@ git push -u origin main
 Once your files (including `.github/workflows/deploy.yml`) are pushed to `main`, deployment runs automatically.
 
 To monitor or manually run it from your iPhone:
-1. Open **https://github.com/himelprojects/NexaDev/actions**.
+1. Open **https://github.com/himelprojects/NexaDev-App/actions**.
 2. Tap **Deploy NexaDev to GitHub Pages**.
 3. Wait for both **build** and **deploy** jobs to turn green.
    - To trigger manually anytime, tap **Run workflow → Run workflow** (`main` branch).
-4. Once green, open **https://himelprojects.github.io/NexaDev/** in **Safari**.
+4. Once green, open **https://himelprojects.github.io/NexaDev-App/** in **Safari**.
 
 ### What the workflow runs
 1. Checks out `main`.
 2. Sets up Node.js 22 and Bun.
 3. Runs `bun install --frozen-lockfile` (uses the existing `bun.lock`).
 4. Runs `bunx tsc --noEmit` (TypeScript check).
-5. Runs `bun run build` (builds `dist/` with `base: '/NexaDev/'`).
+5. Runs `bun run build` (builds `dist/` with `base: '/NexaDev-App/'`).
 6. Uploads `dist/` and deploys via the official GitHub Pages Actions (`configure-pages@v5`, `upload-pages-artifact@v3`, `deploy-pages@v4`).
 
 ---
 
 ## 4. Install NexaDev on Your iPhone 12 mini
 
-1. Open **https://himelprojects.github.io/NexaDev/** in **Safari** (not Chrome or an in-app browser).
+1. Open **https://himelprojects.github.io/NexaDev-App/** in **Safari** (not Chrome or an in-app browser).
 2. Wait a few seconds while online so the production service worker caches the app shell.
 3. Tap the **Share** button in Safari's bottom toolbar.
 4. Scroll down and tap **Add to Home Screen**.
@@ -99,5 +99,5 @@ To monitor or manually run it from your iPhone:
 
 - **Static hosting only:** No Node.js/Express backend runs on GitHub Pages, so future server-side AI proxy routes (`/api/*`), GitHub OAuth, remote Linux terminals, and server-side video APIs require a separate backend host.
 - **Custom HTTP headers ignored:** GitHub Pages does not read `public/_headers` or `vercel.json` (those files remain for optional Cloudflare Pages, Netlify, or Vercel hosting). GitHub Pages manages HTTPS, caching, and MIME types automatically.
-- **Subpath requirement:** All assets, the PWA manifest (`id`, `start_url`, `scope`, icons), and the service worker navigation fallback are configured for `/NexaDev/`. If you ever rename the repository or move to a custom root domain (`/`), update `base` and the `/NexaDev/` paths in `vite.config.ts` and `public/404.html`.
+- **Subpath requirement:** All assets, the PWA manifest (`id`, `start_url`, `scope`, icons), and the service worker navigation fallback are configured for `/NexaDev-App/`. If you ever rename the repository or move to a custom root domain (`/`), update `base` and the `/NexaDev-App/` paths in `vite.config.ts` and `public/404.html`.
 - **Single-repo offline cache:** After updating the app via GitHub Actions, reopen NexaDev while online once so the service worker updates cleanly in the background.
